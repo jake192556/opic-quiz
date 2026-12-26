@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OPIc 말하기 100</title>
+<meta name="description" content="OPIc 암기 문장 100개를 듣고 말하면서 외우는 랜덤 퀴즈">
+<meta name="theme-color" content="#2450d8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1430);--ink:light-dark(#101838,#f2f4ff);--sub:light-dark(#55608a,#a9b3dc);--blue:#2450d8;--soft:light-dark(#e6ecff,#1c2654);--s1:light-dark(#a9bdff,#40549f);--s2:light-dark(#5b7ff5,#7d99ff);--done:#ffd43b;--red:#e5342b;--ok:light-dark(#0b7a4b,#5fe0a4);--bad:light-dark(#c4221a,#ff8d85)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Pretendard,"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;background:var(--soft);font-weight:600}
+button:focus-visible,select:focus-visible{outline:3px solid var(--done);outline-offset:2px}
+h1,h2,p{margin:0}
+.wrap{max-width:680px;margin:auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.top{background:var(--blue);color:#fff;padding-block:calc(env(safe-area-inset-top) + 26px) 26px}
+.big{font-size:64px;line-height:1;font-weight:800;letter-spacing:-2px}.big small{font-size:24px;font-weight:600;letter-spacing:0}
+.go{width:100%;background:var(--done);color:#101838;font-size:20px;font-weight:800;min-height:62px;margin-top:20px}
+.row{display:flex;gap:10px;margin-top:10px}.row>*{flex:1;padding-inline:8px}
+.top .row button{background:#ffffff26;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:14px 0 10px}
+.grid button{min-height:0;aspect-ratio:1;padding:0;border-radius:7px;font-size:13px;color:var(--sub)}
+.grid .l1{background:var(--s1);color:var(--ink)}.grid .l2{background:var(--s2);color:#fff}.grid .l3{background:var(--done);color:#101838}
+:root .grid .l2{color:light-dark(#fff,#0e1430)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--sub)}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+section.main{padding-block:26px 40px}h2{font-size:21px}
+.set{display:grid;gap:4px;margin-top:26px}.set label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
+select{min-height:44px;border:0;border-radius:10px;background:var(--soft);padding:0 12px;font-size:16px;max-width:56%}
+.note{font-size:14px;color:var(--sub)}
+#quiz,#play{min-height:100%;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;justify-content:space-between;padding-block:calc(env(safe-area-inset-top) + 8px) 8px;gap:10px}.bar button{background:none;padding-inline:8px}.bar span{font-size:15px;color:var(--sub);font-variant-numeric:tabular-nums}
+.card{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding-block:10px;text-align:center}
+.tag{color:var(--blue);color:light-dark(var(--blue),#9db3ff);font-weight:700;font-size:16px}
+.q{font-size:clamp(25px,7vw,34px);line-height:1.35;font-weight:800}
+.hint{font-size:20px;letter-spacing:1px;color:var(--sub)}
+.en{font-size:clamp(23px,6.4vw,31px);line-height:1.4;font-weight:700}
+.en b{color:var(--bad);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.heard{font-size:16px;color:var(--sub);min-height:26px}
+.verdict{font-size:20px;font-weight:800}.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}
+.foot{padding-bottom:calc(env(safe-area-inset-bottom) + 18px);display:grid;gap:10px}.foot .row{margin:0}
+.mic{justify-self:center;width:104px;height:104px;border-radius:50%;background:var(--red);display:grid;place-items:center;padding:0}
+.mic svg{width:44px}.mic.on{box-shadow:0 0 0 12px color-mix(in srgb,var(--red) 28%,transparent)}
+@media(prefers-reduced-motion:no-preference){.mic.on{animation:p 1.1s infinite alternate}@keyframes p{to{box-shadow:0 0 0 22px color-mix(in srgb,var(--red) 14%,transparent)}}}
+.pri{background:var(--blue);color:#fff}.wave{font-size:19px;padding:16px 26px;align-self:center}
+dialog{border:0;border-radius:20px;padding:22px;width:min(92vw,560px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#050a20aa}
+textarea{width:100%;height:110px;border:0;border-radius:12px;background:var(--soft);padding:12px;font-size:16px;margin-top:12px}
+</style>
+</head>
+<body>
+<main id="home">
+  <div class="top"><div class="wrap">
+    <h1 style="font-size:19px">OPIc 말하기 100</h1>
+    <p class="big" style="margin-top:14px"><span id="nDone">0</span> <small>/ 100 문장 외움</small></p>
+    <p id="sum" style="margin-top:8px"></p>
+    <button class="go" id="goMix">랜덤 퀴즈 시작</button>
+    <div class="row"><button id="goListen">듣기만</button><button id="goSpeak">말하기만</button><button id="goPlay">연속 재생</button></div>
+  </div></div>
+  <section class="main wrap">
+    <h2>문장 지도</h2>
+    <div class="grid" id="grid"></div>
+    <p class="key"><span><i style="background:var(--soft)"></i>시작 전</span><span><i style="background:var(--s1)"></i>듣기 통과</span><span><i style="background:var(--s2)"></i>말하기 1회</span><span><i style="background:var(--done)"></i>외움</span></p>
+    <div class="set">
+      <label>한 번에 돌릴 문장<select id="pool"><option value="5">5개</option><option value="10">10개</option><option value="20">20개</option><option value="100">전체</option></select></label>
+      <label>읽는 속도<select id="rate"><option value="0.7">느리게</option><option value="0.9">조금 느리게</option><option value="1">보통</option><option value="1.15">빠르게</option></select></label>
+      <label>목소리<select id="voice"></select></label>
+    </div>
+    <p class="note" style="margin-top:14px">말하기를 서로 다른 날 두 번 통과하면 외운 문장이 됩니다. 힌트나 정답을 본 시도는 통과로 세지 않습니다.</p>
+    <div class="row"><button id="bk">진도 백업</button><button id="rs">처음부터 다시</button></div>
+  </section>
+</main>
+
+<main id="quiz" class="wrap" hidden>
+  <div class="bar"><button id="quit">그만하기</button><span id="stat"></span></div>
+  <div class="card" id="card" aria-live="polite">
+    <p class="tag" id="tag"></p>
+    <p class="q" id="q"></p>
+    <button class="wave" id="hear">다시 듣기</button>
+    <p class="hint" id="hint" hidden></p>
+    <p class="en" id="en" lang="en" hidden></p>
+    <p class="note" id="ko2" hidden></p>
+    <p class="verdict" id="ver" hidden></p>
+    <p class="heard" id="heard"></p>
+  </div>
+  <div class="foot">
+    <button class="mic" id="mic" aria-label="말하기"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="#fff"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg></button>
+    <div class="row" id="fAsk"><button id="slow">천천히</button><button id="bHint">힌트</button><button id="show">정답 보기</button></div>
+    <div class="row" id="fSelf" hidden><button id="over">맞게 말했어요</button><button class="pri" id="next">다음 문장</button></div>
+  </div>
+</main>
+
+<main id="play" class="wrap" hidden>
+  <div class="bar"><button id="pQuit">그만하기</button><span>연속 재생</span></div>
+  <div class="card"><p class="q" id="pKo"></p><p class="en" id="pEn" lang="en"></p><p class="note">한국어를 듣고 먼저 말해 본 뒤, 영어를 두 번 듣습니다. 화면을 켜 두어야 계속 재생됩니다.</p></div>
+  <div class="foot"><div class="row"><button id="pPause">일시 정지</button><button class="pri" id="pNext">다음 문장</button></div></div>
+</main>
+
+<main id="end" class="wrap" style="padding-block:18vh 30px;text-align:center" hidden>
+  <p class="q" id="eT"></p><p id="eB" style="margin:14px 0 24px"></p>
+  <div class="foot"><button class="pri" id="eGo"></button><button id="eHome">처음 화면</button></div>
+</main>
+
+<dialog id="dlg"><div id="dB"></div><div class="row" id="dF"></div></dialog>
+
+<script>
+{
+const S=[
+["I usually get up at six in the morning.", "나는 보통 아침 6시에 일어난다.", "at + 시각 / in the morning", 1],
+["I go to work by car.", "나는 차로 출근한다.", "by + 교통수단", 1],
+["I spend about an hour on my bike during the weekend.", "나는 주말에 자전거를 타며 약 한 시간을 보낸다.", "spend time on + 명사", 1],
+["I am interested in learning English.", "나는 영어를 배우는 데 관심이 있다.", "be interested in + 명사·동명사", 1],
+["I am good at solving problems at work.", "나는 직장에서 문제를 해결하는 일을 잘한다.", "be good at + 동명사", 1],
+["I often listen to music on my way to work.", "나는 출근길에 음악을 자주 듣는다.", "listen to / on my way to", 1],
+["I usually have dinner with my family at home.", "나는 보통 집에서 가족과 저녁을 먹는다.", "with + 사람 / at home", 1],
+["I try to focus on one thing at a time.", "나는 한 번에 한 가지에 집중하려고 한다.", "focus on + 명사", 1],
+["It depends on the weather.", "그것은 날씨에 달려 있다.", "depend on", 1],
+["I sometimes talk about work with my coworkers.", "나는 가끔 동료들과 일에 관해 이야기한다.", "talk about A with B", 1],
+["I feel more relaxed after exercising.", "나는 운동한 후에 더 편안함을 느낀다.", "after + 동명사", 1],
+["I usually go cycling on weekends.", "나는 보통 주말에 자전거를 타러 간다.", "on weekends", 1],
+["I have been interested in technology for a long time.", "나는 오랫동안 기술에 관심이 있어 왔다.", "for + 기간", 1],
+["I learned a lot from that experience.", "나는 그 경험을 통해 많은 것을 배웠다.", "learn from", 1],
+["I sometimes have trouble falling asleep.", "나는 가끔 잠드는 데 어려움을 겪는다.", "have trouble + 동명사", 1],
+["I prefer staying home to going out when I am tired.", "피곤할 때는 외출하는 것보다 집에 있는 것을 더 좋아한다.", "prefer A to B", 1],
+["I am responsible for checking product quality.", "나는 제품 품질을 점검하는 일을 담당한다.", "be responsible for", 1],
+["I arrived at the station a little early.", "나는 역에 조금 일찍 도착했다.", "arrive at + 비교적 작은 장소", 1],
+["I want to improve my speaking skills through practice.", "나는 연습을 통해 말하기 실력을 향상하고 싶다.", "through + 수단", 1],
+["I look forward to spending time with my family.", "나는 가족과 시간을 보내는 것을 기대한다.", "look forward to + 동명사", 1],
+["I bought a new bike last year.", "나는 작년에 새 자전거를 샀다.", "처음 언급하는 단수 가산명사: a", 2],
+["The bike is comfortable and easy to ride.", "그 자전거는 편안하고 타기 쉽다.", "앞에서 언급한 대상: the", 2],
+["I usually drink a cup of coffee in the morning.", "나는 보통 아침에 커피 한 잔을 마신다.", "a cup of + 셀 수 없는 명사", 2],
+["I like coffee, but I don't drink it every day.", "나는 커피를 좋아하지만 매일 마시지는 않는다.", "일반적인 의미의 coffee: 무관사", 2],
+["I have a few things to do after work.", "나는 퇴근 후에 할 일이 몇 가지 있다.", "a few + 복수명사", 2],
+["There are many people in the park on weekends.", "주말에는 공원에 사람이 많다.", "many + 복수명사", 2],
+["I need some time to think about it.", "나는 그것에 대해 생각할 시간이 좀 필요하다.", "time이 추상적 의미일 때 무관사", 2],
+["My daughter enjoys reading books before bed.", "내 딸은 잠자기 전에 책 읽는 것을 즐긴다.", "books: 일반적인 복수명사", 2],
+["I watched a movie with my family last night.", "나는 어젯밤 가족과 영화를 봤다.", "처음 언급: a movie", 2],
+["The movie was more interesting than I expected.", "그 영화는 내가 예상했던 것보다 더 재미있었다.", "앞에서 언급한 영화: the movie", 2],
+["I like spending time outdoors.", "나는 야외에서 시간을 보내는 것을 좋아한다.", "일반적인 활동·장소: outdoors", 2],
+["I usually check the weather before a bike ride.", "나는 자전거를 타기 전에 보통 날씨를 확인한다.", "the weather / a bike ride", 2],
+["Good communication is important at work.", "직장에서 원활한 의사소통은 중요하다.", "추상명사 communication: 무관사", 2],
+["I had a busy day, but I finished the important tasks.", "나는 바쁜 하루를 보냈지만 중요한 업무들을 끝냈다.", "a busy day / the important tasks", 2],
+["I want to visit a quiet beach someday.", "나는 언젠가 조용한 해변을 방문하고 싶다.", "처음 언급하는 단수 가산명사: a", 2],
+["The beach near my hometown is beautiful.", "내 고향 근처의 그 해변은 아름답다.", "특정한 해변: the", 2],
+["I often take photos when I travel.", "나는 여행할 때 사진을 자주 찍는다.", "photos: 복수명사", 2],
+["I need a little help with this problem.", "나는 이 문제에 약간의 도움이 필요하다.", "help: 보통 무관사", 2],
+["Exercise is a good way to reduce stress.", "운동은 스트레스를 줄이는 좋은 방법이다.", "Exercise: 일반적 의미 / a good way", 2],
+["I enjoy learning new things about the world.", "나는 세상에 관한 새로운 것을 배우는 것을 즐긴다.", "things: 복수명사", 2],
+["My daughter likes drawing pictures.", "내 딸은 그림 그리는 것을 좋아한다.", "3인칭 단수: likes", 3],
+["My wife works hard during the week.", "아내는 주중에 열심히 일한다.", "3인칭 단수: works", 3],
+["My daily routine changes depending on my work schedule.", "내 일상은 근무 일정에 따라 달라진다.", "routine 단수 → changes", 3],
+["One of my friends lives near the river.", "내 친구 중 한 명은 강 근처에 산다.", "one of + 복수명사, 동사는 단수", 3],
+["Everyone has a different opinion.", "모든 사람은 서로 다른 의견을 가지고 있다.", "everyone은 단수 취급", 3],
+["My coworkers often share useful ideas.", "동료들은 유용한 아이디어를 자주 공유한다.", "복수 주어 → share", 3],
+["These days, many people use mobile apps.", "요즘 많은 사람이 모바일 앱을 사용한다.", "many + 복수명사 / use", 3],
+["A good night's sleep helps me stay focused.", "숙면은 내가 집중력을 유지하는 데 도움이 된다.", "단수 주어 → helps", 3],
+["The people in my team are very supportive.", "우리 팀 사람들은 매우 협조적이다.", "people은 복수 취급", 3],
+["Each person has a different way of learning.", "각 사람은 서로 다른 학습 방식을 가지고 있다.", "each person → has", 3],
+["My English skills are improving little by little.", "내 영어 실력은 조금씩 향상되고 있다.", "skills 복수 → are", 3],
+["There are several reasons why I enjoy cycling.", "내가 자전거 타기를 즐기는 데는 몇 가지 이유가 있다.", "there are + 복수명사", 3],
+["There is a small park near my apartment.", "내 아파트 근처에 작은 공원이 있다.", "there is + 단수명사", 3],
+["My bike needs regular maintenance.", "내 자전거는 정기적인 정비가 필요하다.", "bike 단수 → needs", 3],
+["The roads become busy during rush hour.", "출퇴근 시간에는 도로가 붐빈다.", "roads 복수 → become", 3],
+["One small change can make a big difference.", "작은 변화 하나가 큰 차이를 만들 수 있다.", "one change → can make", 3],
+["My family enjoys taking short trips together.", "우리 가족은 함께 짧은 여행을 가는 것을 즐긴다.", "family를 하나의 단위로 표현: enjoys", 3],
+["The results show that regular practice works.", "그 결과는 꾸준한 연습이 효과가 있음을 보여 준다.", "results 복수 → show", 3],
+["A few mistakes do not mean that I am failing.", "몇 가지 실수가 내가 실패하고 있다는 뜻은 아니다.", "a few + 복수명사 / do", 3],
+["Good habits make everyday life easier.", "좋은 습관은 일상을 더 편하게 만든다.", "habits 복수 → make", 3],
+["I enjoy cycling because it helps me clear my mind.", "자전거 타기는 머리를 맑게 해 주기 때문에 좋아한다.", "선호 + because + 이유", 4],
+["I feel proud when I finish a difficult task.", "어려운 일을 끝내면 뿌듯하다.", "감정 + when + 상황", 4],
+["I was nervous at first, but I became more comfortable over time.", "처음에는 긴장했지만 시간이 지나면서 더 편해졌다.", "처음과 이후의 변화", 4],
+["One reason I like this place is that it is peaceful.", "내가 이곳을 좋아하는 한 가지 이유는 평화롭기 때문이다.", "One reason is that", 4],
+["It helps me forget about work for a while.", "그것은 잠시 일에 대한 생각을 잊게 해 준다.", "효과를 설명하는 표현", 4],
+["I started this habit because I wanted to become healthier.", "더 건강해지고 싶어서 이 습관을 시작했다.", "과거의 시작 + 이유", 4],
+["What I like most is the feeling of freedom.", "내가 가장 좋아하는 것은 자유로운 느낌이다.", "What I like most is", 4],
+["I remember one time when I went there with my family.", "가족과 그곳에 갔던 한 번의 경험이 기억난다.", "경험 도입", 4],
+["The best part was that we could enjoy the view together.", "가장 좋았던 점은 함께 경치를 즐길 수 있었다는 것이다.", "The best part was that", 4],
+["Although it was tiring, I was happy with the experience.", "피곤했지만 그 경험에 만족했다.", "Although로 양보 표현", 4],
+["I felt much better after I took a short break.", "잠깐 쉬고 나니 훨씬 나아졌다.", "after로 시간 순서", 4],
+["That experience taught me to be more patient.", "그 경험은 나에게 더 인내심을 가지라고 가르쳐 주었다.", "경험에서 배운 점", 4],
+["I prefer simple plans because they are easier to enjoy.", "간단한 계획이 더 즐기기 쉬워서 선호한다.", "선호 + 구체적 이유", 4],
+["I was surprised by how quickly the weather changed.", "날씨가 얼마나 빨리 변했는지 놀랐다.", "be surprised by", 4],
+["It was not perfect, but it was still meaningful to me.", "완벽하지는 않았지만 그래도 나에게 의미가 있었다.", "균형 잡힌 평가", 4],
+["I usually feel refreshed after spending time outside.", "야외에서 시간을 보내고 나면 보통 기분이 상쾌해진다.", "행동 후 감정", 4],
+["I chose this activity because it fits my lifestyle.", "내 생활 방식에 잘 맞아서 이 활동을 선택했다.", "선택 + 이유", 4],
+["I didn't expect much, but I ended up having a great time.", "큰 기대는 하지 않았지만 결국 즐거운 시간을 보냈다.", "예상과 실제 결과", 4],
+["It gives me a chance to spend quality time with my family.", "그것은 가족과 의미 있는 시간을 보낼 기회를 준다.", "기회·가치 설명", 4],
+["Looking back, I think it was a good decision.", "돌이켜보면 좋은 결정이었다고 생각한다.", "경험 마무리", 4],
+["First, let me tell you about my usual routine.", "먼저 내 평소 일상에 대해 이야기해 볼게.", "답변 시작", 5],
+["On weekdays, I usually follow a simple schedule.", "평일에는 보통 단순한 일정을 따른다.", "배경 설명", 5],
+["After that, I move on to the next part of my day.", "그다음 하루의 다음 일정으로 넘어간다.", "순서 연결", 5],
+["For example, I often go for a walk after dinner.", "예를 들어 저녁 식사 후 산책을 자주 한다.", "구체적 예시", 5],
+["Another thing I enjoy is spending time with my family.", "내가 즐기는 또 다른 일은 가족과 시간을 보내는 것이다.", "새로운 포인트 추가", 5],
+["The main reason is that it helps me relax.", "주된 이유는 그것이 나를 편안하게 해 주기 때문이다.", "핵심 이유", 5],
+["Compared with the past, my routine is much healthier now.", "과거와 비교하면 지금 내 일상은 훨씬 건강해졌다.", "과거와 현재 비교", 5],
+["Sometimes things don't go as planned.", "때로는 일이 계획대로 되지 않는다.", "예외 상황", 5],
+["When that happens, I try to stay calm and adjust my plan.", "그럴 때면 침착함을 유지하고 계획을 조정하려고 한다.", "대응 방법", 5],
+["As a result, I can manage my time more effectively.", "그 결과 시간을 더 효율적으로 관리할 수 있다.", "결과", 5],
+["There are a couple of things I really like about it.", "그것에 대해 내가 정말 좋아하는 점이 두 가지 정도 있다.", "포인트 예고", 5],
+["The first thing is that it is convenient.", "첫 번째는 편리하다는 점이다.", "첫 번째 근거", 5],
+["The second thing is that it doesn't cost much.", "두 번째는 비용이 많이 들지 않는다는 점이다.", "두 번째 근거", 5],
+["To be more specific, I usually do it on Saturday mornings.", "좀 더 구체적으로 말하면 토요일 아침에 주로 그것을 한다.", "구체화", 5],
+["For this reason, I try to make time for it every week.", "이런 이유로 매주 그것을 할 시간을 내려고 한다.", "이유와 행동 연결", 5],
+["If I have more free time, I would like to do it more often.", "자유 시간이 더 많다면 더 자주 하고 싶다.", "가정·희망", 5],
+["Overall, it has become an important part of my life.", "전반적으로 그것은 내 삶의 중요한 부분이 되었다.", "종합 평가", 5],
+["That's why I want to keep doing it.", "그래서 계속 그것을 하고 싶다.", "결론", 5],
+["That's pretty much how I feel about it.", "그것에 대한 내 생각은 대체로 이렇다.", "자연스러운 마무리", 5],
+["Anyway, it was a memorable experience for me.", "어쨌든 나에게 기억에 남는 경험이었다.", "경험형 답변 마무리", 5]
+];
+const SEC=['','전치사','관사와 명사','주어·동사 일치','이유·감정·경험','답변 연결'];
+const $=id=>document.getElementById(id);
+const KEY='opic100';
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+// st.p[i] = {l:0..3, d:마지막 말하기 통과일, o:무작위 순서}
+let st={p:{},pool:10,rate:1,voice:''};
+const valid=o=>o&&typeof o==='object'&&o.p&&typeof o.p==='object';
+try{const o=JSON.parse(localStorage.getItem(KEY));if(valid(o))st={...st,...o}}catch{}
+const P=i=>st.p[i]??={l:0,d:'',o:Math.random()};
+S.forEach((_,i)=>P(i));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const count=l=>S.filter((_,i)=>P(i).l===l).length;
+
+/* ---------- 소리 ---------- */
+const synth=window.speechSynthesis;let voices=[],talk=0,keep;
+const loadV=()=>{voices=(synth?.getVoices()||[]);const en=voices.filter(v=>/^en[-_]/i.test(v.lang));
+  $('voice').replaceChildren(new Option('자동',''),...en.map(v=>new Option(v.name.slice(0,34)+' ('+v.lang+')',v.name)));$('voice').value=st.voice;if($('voice').selectedIndex<0)$('voice').value=''};
+loadV();if(synth)synth.onvoiceschanged=loadV;
+const hush=()=>{talk++;synth?.cancel()};
+function say(text,lang='en-US',rate=st.rate){
+  if(!synth)return Promise.resolve();
+  hush();const me=talk;
+  return new Promise(r=>{
+    const u=keep=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=rate;
+    const v=lang==='en-US'?(voices.find(v=>v.name===st.voice)||voices.find(v=>/^en[-_]US/i.test(v.lang)&&/google|natural|samantha/i.test(v.name))||voices.find(v=>/^en[-_]US/i.test(v.lang))):voices.find(v=>/^ko/i.test(v.lang));
+    if(v){u.voice=v;u.lang=v.lang.replace('_','-')}
+    let t;const f=()=>{clearTimeout(t);r(me===talk)};
+    u.onend=u.onerror=f;t=setTimeout(f,4000+text.length*160/rate);
+    setTimeout(()=>me===talk?synth.speak(u):f(),60);
+  });
+}
+
+/* ---------- 채점 ---------- */
+const NUM=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
+const CON={"don't":'do not',"doesn't":'does not',"didn't":'did not',"that's":'that is',"it's":'it is',"i'm":'i am',"i've":'i have',"can't":'can not',cannot:'can not',"i'd":'i would',"there's":'there is',"they're":'they are',"wasn't":'was not',"isn't":'is not'};
+const norm=t=>t.toLowerCase().replace(/[’‘]/g,"'").replace(/\b(\d+)(:00)?(\s*(a\.?m\.?|p\.?m\.?|o'?clock))?(?=\s|$|[.,])/g,(m,n)=>NUM[n]||n).replace(/1st\b/g,'first').replace(/2nd\b/g,'second')
+  .replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean).flatMap(w=>(CON[w]||w.replace(/'/g,'')).split(' '));
+// 정답을 화면 단어 단위로 채점한다
+function grade(ans,said){
+  const words=ans.split(' '),a=[],own=[];words.forEach((w,k)=>norm(w).forEach(x=>{a.push(x);own.push(k)}));
+  const b=norm(said),n=a.length,m=b.length;
+  if(a.join('')===b.join(''))return{words,miss:new Set,extra:0,score:1};
+  const L=Array.from({length:n+1},()=>new Uint8Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const miss=new Set;let i=0,j=0;
+  while(i<n){if(j<m&&a[i]===b[j]){i++;j++}else if(j<m&&L[i][j+1]>=L[i+1][j])j++;else miss.add(own[i++])}
+  const extra=m-L[0][0];return{words,miss,extra,score:(L[0][0]-extra*.5)/n};
+}
+
+/* ---------- 출제 ---------- */
+let mode='mix',cur=-1,step='',helped=false,judged=false,passed=false,recent=[],n=0,good=0,early=false,before;
+const open=i=>{const p=P(i);if(mode==='listen')return p.l===0;return p.l<3&&(early||!(p.l===2&&p.d===day()))};
+function pool(){
+  const r=i=>{const l=P(i).l;return l===2?0:l===1?1:2};
+  return S.map((_,i)=>i).filter(open).sort((x,y)=>r(x)-r(y)||P(x).o-P(y).o).slice(0,+st.pool);
+}
+function pick(){
+  const a=pool();if(!a.length)return -1;
+  const gap=Math.min(3,a.length-1),no=gap?recent.slice(-gap):[];
+  const b=a.filter(i=>!no.includes(i));return b[Math.floor(Math.random()*b.length)];
+}
+const view=id=>{for(const v of ['home','quiz','play','end'])$(v).hidden=v!==id;scrollTo(0,0)};
+let lock;const wake=async on=>{try{if(on)lock=await navigator.wakeLock?.request('screen');else{await lock?.release();lock=null}}catch{}};
+
+function home(){
+  stopMic();hush();playing=0;wake(false);view('home');
+  const d=count(3);$('nDone').textContent=d;
+  const due=S.filter((_,i)=>P(i).l===2&&P(i).d!==day()).length,wait=count(2)-due;
+  $('sum').textContent=d===100?'100문장을 모두 외웠습니다!':due?`오늘 다시 확인할 문장 ${due}개`:wait?`내일 다시 확인할 문장 ${wait}개`:'듣고, 따라 말하고, 한국어만 보고 말합니다.';
+  $('goMix').textContent=d===100?'외운 문장 복습하기':d+count(1)+count(2)?'이어서 랜덤 퀴즈':'랜덤 퀴즈 시작';
+  $('grid').replaceChildren(...S.map((s,i)=>{const b=document.createElement('button');b.textContent=i+1;b.className='l'+P(i).l;b.setAttribute('aria-label',`${i+1}번 문장`);b.onclick=()=>info(i);return b}));
+}
+function start(m){
+  if(m!=='listen'&&count(3)===100){confirmBox('복습을 시작하면 100문장이 말하기 1회 상태로 돌아갑니다. 다시 하나씩 통과해 보세요.','복습 시작',()=>{S.forEach((_,i)=>{P(i).l=2;P(i).d='';P(i).o=Math.random()});save();start(m)});return}
+  mode=m;recent=[];n=good=0;early=false;wake(true);ask();
+}
+function ask(){
+  stopMic();const i=pick();
+  if(i<0)return finish();
+  cur=i;recent.push(i);helped=judged=passed=false;before=null;const s=S[i];
+  step=mode==='listen'||(mode==='mix'&&P(i).l===0)?'listen':'speak';
+  view('quiz');$('stat').textContent=`이번에 ${good}/${n} 통과 · 외움 ${count(3)}/100`;
+  $('tag').textContent=step==='listen'?'듣고 그대로 따라 말하기':'영어로 말하기';
+  $('q').textContent=s[1];$('q').hidden=step==='listen';
+  $('hear').textContent=step==='listen'?'다시 듣기':'한국어 듣기';$('slow').hidden=step!=='listen';
+  for(const x of ['hint','en','ko2','ver','fSelf'])$(x).hidden=true;
+  $('fAsk').hidden=false;$('hear').hidden=false;$('bHint').disabled=false;
+  $('heard').textContent=SR?'빨간 버튼을 누르고 말하세요':'소리 내어 말한 뒤 정답을 확인하세요';
+  step==='listen'?say(s[0]):hush();
+}
+function answer(g){
+  const s=S[cur];$('en').replaceChildren(...s[0].split(' ').flatMap((w,k)=>{const e=document.createElement(g?.miss.has(k)?'b':'span');e.textContent=w;return[e,' ']}));
+  $('en').hidden=false;$('hint').hidden=true;$('q').hidden=true;$('ko2').textContent=s[1]+' · '+s[2];$('ko2').hidden=false;
+  $('hear').textContent='정답 듣기';$('fAsk').hidden=true;$('fSelf').hidden=false;
+}
+function setLevel(){
+  before={...P(cur)};const p=P(cur);
+  if(step==='listen')p.l=Math.max(p.l,1);
+  else if(p.l===2&&(p.d!==day()||early))p.l=3;
+  else if(p.l<2){p.l=2;p.d=day()}
+  passed=true;good++;save();
+}
+function result(said){
+  const best=said.map(t=>({t,...grade(S[cur][0],t)})).sort((a,b)=>b.score-a.score)[0];
+  const ok=!best.miss.size&&best.extra===0;const first=!judged;
+  if(first){judged=true;n++;
+    if(ok&&!helped)setLevel();
+    else if(!ok&&step==='speak'&&P(cur).l===2&&!helped){before={...P(cur)};P(cur).l=1;save()}}
+  answer(best);
+  const p=P(cur),v=$('ver');v.hidden=false;v.className='verdict '+(ok?'ok':'no');
+  v.textContent=ok?(!first||helped?'정확합니다. 다음에 도움 없이 해 보세요.':p.l===3?'외웠습니다!':step==='listen'?'정확합니다. 이제 한국어만 보고 말할 차례예요.':'통과! 다른 날 한 번 더 확인합니다.')
+    :best.miss.size?'빨간 단어를 다시 확인하세요':'필요 없는 단어가 섞였어요';
+  $('heard').textContent='들린 말: '+best.t;
+  $('over').hidden=ok||helped||passed;
+  $('stat').textContent=`이번에 ${good}/${n} 통과 · 외움 ${count(3)}/100`;
+  say(S[cur][0]);
+}
+function finish(){
+  view('end');wake(false);
+  const all=count(3)===100,wait=count(2);
+  if(mode==='listen'){$('eT').textContent='듣기 문장을 모두 통과했습니다';$('eB').textContent='이제 한국어만 보고 말해 보세요.';$('eGo').textContent='말하기 시작';$('eGo').onclick=()=>start('speak')}
+  else if(all){$('eT').textContent='100문장을 모두 외웠습니다!';$('eB').textContent='이제 문장 5개를 이어 30~60초 답변을 만들어 보세요.';$('eGo').textContent='처음부터 복습하기';$('eGo').onclick=()=>start('mix')}
+  else{$('eT').textContent='오늘 할 문장을 모두 통과했습니다';$('eB').textContent=`남은 ${wait}문장은 내일 다시 확인하면 외움이 됩니다.`;$('eGo').textContent='지금 바로 확인하기';$('eGo').onclick=()=>{early=true;recent=[];wake(true);ask()}}
+}
+
+/* ---------- 마이크 ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+function stopMic(){const r=rec;rec=null;$('mic').classList.remove('on');try{r?.abort()}catch{}}
+const ERR={'not-allowed':'마이크가 막혀 있습니다. 브라우저 설정에서 이 사이트의 마이크를 허용해 주세요.','service-not-allowed':'이 브라우저는 음성 인식을 지원하지 않습니다. 크롬으로 열어 주세요.','no-speech':'소리가 들리지 않았어요. 다시 눌러 말해 주세요.','audio-capture':'마이크를 찾지 못했습니다.',network:'음성 인식에는 인터넷 연결이 필요합니다.'};
+function listen(){
+  if(rec){try{rec.stop()}catch{}return}
+  hush();const r=rec=new SR;r.lang='en-US';r.interimResults=true;r.maxAlternatives=5;
+  let fin=null,last='',err='';$('mic').classList.add('on');$('heard').textContent='듣고 있어요…';
+  r.onresult=e=>{const x=e.results[e.results.length-1];last=x[0].transcript||last;if(rec===r)$('heard').textContent=last;if(x.isFinal&&x[0].transcript.trim())fin=[...x].map(a=>a.transcript)};
+  r.onerror=e=>err=e.error;
+  r.onend=()=>{if(rec!==r)return;rec=null;$('mic').classList.remove('on');
+    if(fin||last)result(fin||[last]);else $('heard').textContent=ERR[err]||ERR['no-speech']};
+  try{r.start()}catch{stopMic();$('heard').textContent='다시 눌러 주세요.'}
+}
+if(!SR)$('mic').hidden=true;
+$('mic').onclick=listen;
+$('hear').onclick=()=>{stopMic();step==='speak'&&$('en').hidden?say(S[cur][1],'ko-KR'):say(S[cur][0])};
+$('slow').onclick=()=>{stopMic();say(S[cur][0],'en-US',.65)};
+$('bHint').onclick=()=>{helped=true;$('hint').hidden=false;$('bHint').disabled=true;$('hint').textContent=S[cur][0].split(' ').map(w=>w[0]+'_'.repeat(Math.max(0,w.replace(/[.,]/g,'').length-1))).join(' ')};
+$('show').onclick=()=>{stopMic();const self=!SR&&!helped;if(!self)helped=true;if(!judged){judged=true;n++}answer();$('over').hidden=!self;$('heard').textContent=SR?'정답을 보고 따라 말해 보세요':'방금 말한 문장과 비교해 보세요';say(S[cur][0])};
+$('over').onclick=()=>{if(passed)return;if(before&&P(cur).l<before.l)st.p[cur]=before;setLevel();ask()};
+$('next').onclick=ask;$('quit').onclick=$('eHome').onclick=home;
+$('goMix').onclick=()=>start('mix');$('goListen').onclick=()=>start('listen');$('goSpeak').onclick=()=>start('speak');
+
+/* ---------- 연속 재생 ---------- */
+let playing=0,paused=false,pi=-1;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function run(skip){
+  const me=playing=Date.now()+Math.random();paused=false;$('pPause').textContent='일시 정지';
+  const live=()=>playing===me&&!paused;
+  while(live()){
+    if(skip||pi<0){let a=S.map((_,i)=>i).filter(i=>P(i).l<3&&i!==pi);if(!a.length)a=S.map((_,i)=>i);pi=a[Math.floor(Math.random()*a.length)]}skip=true;
+    const s=S[pi];$('pKo').textContent=s[1];$('pEn').textContent='';
+    await say(s[1],'ko-KR',1);if(!live())return;await sleep(1800+s[0].length*55);if(!live())return;
+    $('pEn').textContent=s[0];await say(s[0]);if(!live())return;await sleep(1200);if(!live())return;await say(s[0]);if(!live())return;await sleep(1600);
+  }
+}
+$('goPlay').onclick=()=>{view('play');wake(true);run(true)};$('pQuit').onclick=home;$('pNext').onclick=()=>{hush();run(true)};
+$('pPause').onclick=()=>{if(paused)run(false);else{paused=true;hush();$('pPause').textContent='이어서 재생'}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('home').hidden&&$('end').hidden)wake(true)});
+
+/* ---------- 창 ---------- */
+const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
+const btn=(x,f,c)=>{const b=el('button',x,c);b.onclick=f;return b};
+const shut=()=>{hush();$('dlg').close()};
+const box=(b,f)=>{$('dB').replaceChildren(...b);$('dF').replaceChildren(...f);if(!$('dlg').open)$('dlg').showModal()};
+const confirmBox=(t,y,f)=>box([el('p',t)],[btn('취소',shut),btn(y,()=>{shut();f()},'pri')]);
+function info(i){const s=S[i],e=el('p',s[0],'en');e.lang='en';e.style.margin='6px 0';
+  box([el('p',`${i+1}번 · ${SEC[s[3]]}`,'note'),e,el('p',s[1]),el('p',s[2],'note')],[btn('닫기',shut),btn('듣기',()=>say(s[0]),'pri')])}
+$('rs').onclick=()=>confirmBox('모든 진도를 지우고 처음부터 시작할까요? 되돌릴 수 없습니다.','진도 지우기',()=>{st.p={};S.forEach((_,i)=>P(i));save();home()});
+$('bk').onclick=()=>{const t=document.createElement('textarea');t.id='code';t.setAttribute('aria-label','백업 코드');t.value=S.map((_,i)=>P(i).l).join('');
+  const m=el('p','이 숫자 100개가 진도입니다. 복사해 두었다가 다른 기기에서 붙여 넣고 불러오세요.');
+  box([m,t],[btn('닫기',shut),btn('복사',()=>{t.select();navigator.clipboard?.writeText(t.value).then(()=>m.textContent='복사했습니다.',()=>m.textContent='직접 길게 눌러 복사해 주세요.')}),btn('불러오기',()=>{const v=t.value.trim();if(!/^[0-3]{100}$/.test(v)){m.textContent='0~3으로 된 숫자 100개여야 합니다.';return}[...v].forEach((c,i)=>{P(i).l=+c;P(i).d=''});save();shut();home()},'pri')])};
+for(const k of ['pool','rate','voice']){if(k!=='voice')$(k).value=String(st[k]);$(k).onchange=e=>{st[k]=k==='voice'?e.target.value:+e.target.value;save();if(k!=='pool')say(S[0][0])}}
+save();home();
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
