@@ -22,6 +22,7 @@ h1,h2,p{margin:0}
 .go{width:100%;background:var(--done);color:#101838;font-size:20px;font-weight:800;min-height:62px;margin-top:20px}
 .row{display:flex;gap:10px;margin-top:10px}.row>*{flex:1;padding-inline:8px}
 .top .row button{background:#ffffff26;color:#fff}
+.top .row button[aria-pressed=true]{background:#fff;color:#101838}
 .grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:14px 0 10px}
 .grid button{min-height:0;aspect-ratio:1;padding:0;border-radius:7px;font-size:13px;color:var(--sub)}
 .grid .l1{background:var(--s1);color:var(--ink)}.grid .l2{background:var(--s2);color:#fff}.grid .l3{background:var(--done);color:#101838}
@@ -56,7 +57,8 @@ textarea{width:100%;height:110px;border:0;border-radius:12px;background:var(--so
     <h1 style="font-size:19px">OPIc 말하기 100</h1>
     <p class="big" style="margin-top:14px"><span id="nDone">0</span> <small>/ 100 문장 외움</small></p>
     <p id="sum" style="margin-top:8px"></p>
-    <button class="go" id="goMix">랜덤 퀴즈 시작</button>
+    <div class="row" role="group" aria-label="문제 순서" style="margin-top:20px"><button id="oSeq">1번부터 순서대로</button><button id="oMix">랜덤</button></div>
+    <button class="go" id="goMix" style="margin-top:10px">랜덤 퀴즈 시작</button>
     <div class="row"><button id="goListen">듣기만</button><button id="goSpeak">말하기만</button><button id="goPlay">연속 재생</button></div>
   </div></div>
   <section class="main wrap">
@@ -214,7 +216,7 @@ const $=id=>document.getElementById(id);
 const KEY='opic100';
 const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 // st.p[i] = {l:0..3, d:마지막 말하기 통과일, o:무작위 순서}
-let st={p:{},pool:10,rate:1,voice:''};
+let st={p:{},order:'mix',pool:10,rate:1,voice:''};
 const valid=o=>o&&typeof o==='object'&&o.p&&typeof o.p==='object';
 try{const o=JSON.parse(localStorage.getItem(KEY));if(valid(o))st={...st,...o}}catch{}
 const P=i=>st.p[i]??={l:0,d:'',o:Math.random()};
@@ -259,13 +261,19 @@ function grade(ans,said){
 }
 
 /* ---------- 출제 ---------- */
-let mode='mix',cur=-1,step='',helped=false,judged=false,passed=false,recent=[],n=0,good=0,early=false,before;
+let mode='mix',cur=-1,step='',helped=false,judged=false,passed=false,recent=[],n=0,good=0,early=false,before,batch=[];
 const open=i=>{const p=P(i);if(mode==='listen')return p.l===0;return p.l<3&&(early||!(p.l===2&&p.d===day()))};
 function pool(){
   const r=i=>{const l=P(i).l;return l===2?0:l===1?1:2};
   return S.map((_,i)=>i).filter(open).sort((x,y)=>r(x)-r(y)||P(x).o-P(y).o).slice(0,+st.pool);
 }
+// 순서대로: 한 묶음을 번호순으로 돌고, 묶음을 모두 통과하면 다음 묶음으로 넘어간다
+function pickSeq(){
+  const b=batch.filter(open);if(b.length)return b.find(i=>i>cur)??b[0];
+  batch=S.map((_,i)=>i).filter(open).slice(0,+st.pool);return batch[0]??-1;
+}
 function pick(){
+  if(st.order==='seq')return pickSeq();
   const a=pool();if(!a.length)return -1;
   const gap=Math.min(3,a.length-1),no=gap?recent.slice(-gap):[];
   const b=a.filter(i=>!no.includes(i));return b[Math.floor(Math.random()*b.length)];
@@ -278,12 +286,13 @@ function home(){
   const d=count(3);$('nDone').textContent=d;
   const due=S.filter((_,i)=>P(i).l===2&&P(i).d!==day()).length,wait=count(2)-due;
   $('sum').textContent=d===100?'100문장을 모두 외웠습니다!':due?`오늘 다시 확인할 문장 ${due}개`:wait?`내일 다시 확인할 문장 ${wait}개`:'듣고, 따라 말하고, 한국어만 보고 말합니다.';
-  $('goMix').textContent=d===100?'외운 문장 복습하기':d+count(1)+count(2)?'이어서 랜덤 퀴즈':'랜덤 퀴즈 시작';
+  const seq=st.order==='seq',go=d+count(1)+count(2);$('oSeq').setAttribute('aria-pressed',seq);$('oMix').setAttribute('aria-pressed',!seq);
+  $('goMix').textContent=d===100?'외운 문장 복습하기':seq?(go?'이어서 순서대로':'1번부터 시작'):go?'이어서 랜덤 퀴즈':'랜덤 퀴즈 시작';
   $('grid').replaceChildren(...S.map((s,i)=>{const b=document.createElement('button');b.textContent=i+1;b.className='l'+P(i).l;b.setAttribute('aria-label',`${i+1}번 문장`);b.onclick=()=>info(i);return b}));
 }
 function start(m){
   if(m!=='listen'&&count(3)===100){confirmBox('복습을 시작하면 100문장이 말하기 1회 상태로 돌아갑니다. 다시 하나씩 통과해 보세요.','복습 시작',()=>{S.forEach((_,i)=>{P(i).l=2;P(i).d='';P(i).o=Math.random()});save();start(m)});return}
-  mode=m;recent=[];n=good=0;early=false;wake(true);ask();
+  mode=m;recent=[];batch=[];n=good=0;early=false;wake(true);ask();
 }
 function ask(){
   stopMic();const i=pick();
@@ -331,7 +340,7 @@ function finish(){
   const all=count(3)===100,wait=count(2);
   if(mode==='listen'){$('eT').textContent='듣기 문장을 모두 통과했습니다';$('eB').textContent='이제 한국어만 보고 말해 보세요.';$('eGo').textContent='말하기 시작';$('eGo').onclick=()=>start('speak')}
   else if(all){$('eT').textContent='100문장을 모두 외웠습니다!';$('eB').textContent='이제 문장 5개를 이어 30~60초 답변을 만들어 보세요.';$('eGo').textContent='처음부터 복습하기';$('eGo').onclick=()=>start('mix')}
-  else{$('eT').textContent='오늘 할 문장을 모두 통과했습니다';$('eB').textContent=`남은 ${wait}문장은 내일 다시 확인하면 외움이 됩니다.`;$('eGo').textContent='지금 바로 확인하기';$('eGo').onclick=()=>{early=true;recent=[];wake(true);ask()}}
+  else{$('eT').textContent='오늘 할 문장을 모두 통과했습니다';$('eB').textContent=`남은 ${wait}문장은 내일 다시 확인하면 외움이 됩니다.`;$('eGo').textContent='지금 바로 확인하기';$('eGo').onclick=()=>{early=true;recent=[];batch=[];wake(true);ask()}}
 }
 
 /* ---------- 마이크 ---------- */
@@ -356,6 +365,7 @@ $('bHint').onclick=()=>{helped=true;$('hint').hidden=false;$('bHint').disabled=t
 $('show').onclick=()=>{stopMic();const self=!SR&&!helped;if(!self)helped=true;if(!judged){judged=true;n++}answer();$('over').hidden=!self;$('heard').textContent=SR?'정답을 보고 따라 말해 보세요':'방금 말한 문장과 비교해 보세요';say(S[cur][0])};
 $('over').onclick=()=>{if(passed)return;if(before&&P(cur).l<before.l)st.p[cur]=before;setLevel();ask()};
 $('next').onclick=ask;$('quit').onclick=$('eHome').onclick=home;
+for(const [b,o] of [['oSeq','seq'],['oMix','mix']])$(b).onclick=()=>{st.order=o;save();home()};
 $('goMix').onclick=()=>start('mix');$('goListen').onclick=()=>start('listen');$('goSpeak').onclick=()=>start('speak');
 
 /* ---------- 연속 재생 ---------- */
@@ -364,13 +374,13 @@ async function run(skip){
   const me=playing=Date.now()+Math.random();paused=false;$('pPause').textContent='일시 정지';
   const live=()=>playing===me&&!paused;
   while(live()){
-    if(skip||pi<0){let a=S.map((_,i)=>i).filter(i=>P(i).l<3&&i!==pi);if(!a.length)a=S.map((_,i)=>i);pi=a[Math.floor(Math.random()*a.length)]}skip=true;
+    if(skip||pi<0){let a=S.map((_,i)=>i).filter(i=>P(i).l<3&&i!==pi);if(!a.length)a=S.map((_,i)=>i);pi=st.order==='seq'?a.find(i=>i>pi)??a[0]:a[Math.floor(Math.random()*a.length)]}skip=true;
     const s=S[pi];$('pKo').textContent=s[1];$('pEn').textContent='';
     await say(s[1],'ko-KR',1);if(!live())return;await sleep(1800+s[0].length*55);if(!live())return;
     $('pEn').textContent=s[0];await say(s[0]);if(!live())return;await sleep(1200);if(!live())return;await say(s[0]);if(!live())return;await sleep(1600);
   }
 }
-$('goPlay').onclick=()=>{view('play');wake(true);run(true)};$('pQuit').onclick=home;$('pNext').onclick=()=>{hush();run(true)};
+$('goPlay').onclick=()=>{pi=-1;view('play');wake(true);run(true)};$('pQuit').onclick=home;$('pNext').onclick=()=>{hush();run(true)};
 $('pPause').onclick=()=>{if(paused)run(false);else{paused=true;hush();$('pPause').textContent='이어서 재생'}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('home').hidden&&$('end').hidden)wake(true)});
 
